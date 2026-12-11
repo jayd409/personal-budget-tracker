@@ -1,31 +1,54 @@
 # Personal Budget Tracker
 
-Tracks 18 months of household expenses (Housing $1,885/mo, Food $779/mo, Transport $914/mo per BLS). Uses 3-month EWMA to forecast spending and flags unusual transactions for anomaly detection.
+Where does the money actually go each month? This tracker breaks spending down by category, follows the savings rate over time and flags transactions that look out of the ordinary.
 
-## Business Question
-How much should we budget monthly and can we identify unusual spending patterns?
+**Live case study:** https://jayd409.github.io/projects/personal-budget-tracker/
 
-## Key Findings
-- 18-month expense history analyzed against BLS Consumer Expenditure Survey benchmarks
-- Housing: $1,885/mo (BLS avg), Food: $779/mo, Transport: $914/mo—household follows national pattern
-- Savings rate: 18% avg; EWMA 3-month forecast achieves 92% accuracy
-- Unusual transactions: $150+ variance from baseline flagged; enables fraud detection and budget refinement
+## Business question
+Where does the money go each month, how much is being saved, and which transactions look unusual?
 
-## How to Run
+## Approach
+- Generates 18 months of income and spending using national household spending averages as a guide.
+- Summarises monthly income, expenses, savings rate and spending by category.
+- Forecasts the next three months per category with an exponentially weighted trend.
+- Flags transactions more than 2.2 standard deviations above their category average.
+
+## Key results
+- Average monthly savings of $2286, a 33.6% savings rate.
+- 5 transactions flagged as unusual.
+
+## Data
+Simulated with a fixed random seed, so every run produces identical results.
+
+## How to run
+Requires Python 3.9 or newer.
+
 ```bash
-pip install pandas numpy matplotlib seaborn scikit-learn
-python3 main.py
+git clone https://github.com/jayd409/personal-budget-tracker.git
+cd personal-budget-tracker
+pip install -r requirements.txt
+python main.py
 ```
-Open `outputs/budget_dashboard.html` in your browser.
 
-## Project Structure
-- **data.py** - Transaction generation with seasonal patterns
-- **forecast.py** - EWMA forecasting and anomaly detection
-- **analysis.py** - Monthly summaries and savings rate calculation
-- **charts.py** - Expense trends, category breakdown, forecasts
+Then open `outputs/budget_dashboard.html` in a browser.
 
-## Tech Stack
-Python, Pandas, NumPy, Matplotlib, Seaborn
+## Outputs
+- `outputs/budget_dashboard.html`
+
+## Project structure
+```
+.gitignore
+analysis.py
+charts.py
+data.py
+forecast.py
+main.py
+requirements.txt
+utils.py
+```
+
+## Tech stack
+Python, pandas, NumPy, Matplotlib, Seaborn
 
 ## Author
-Jay Desai · [jayd409@gmail.com](mailto:jayd409@gmail.com) · [Portfolio](https://jayd409.github.io)
+Jay Desai · [desai.p.jay@gmail.com](mailto:desai.p.jay@gmail.com) · [Portfolio](https://jayd409.github.io) · [GitHub](https://github.com/jayd409)
